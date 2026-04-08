@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculator Clicker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #111;
+      color: #fff;
+    }
+
+    .calculator {
+      margin: 20px auto;
+      width: 220px;
+      background: #222;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    button {
+      width: 50px;
+      height: 50px;
+      margin: 5px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .enter {
+      background: #4CAF50;
+      color: white;
+    }
+
+    .upgrade {
+      margin: 10px;
+      padding: 10px;
+      background: #333;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Calculator Clicker</h1>
+<h2>Points: <span id="points">0</span></h2>
+
+<div class="calculator">
+  <button onclick="clickEnter()" class="enter">Enter</button>
+</div>
+
+<h2>Upgrades</h2>
+<div id="upgrades"></div>
+
+<script>
+let points = 0;
+let perClick = 5;
+
+const upgrades = [
+  { name: "Better Button", cost: 50, increase: 5 },
+  { name: "Fast Fingers", cost: 150, increase: 10 },
+  { name: "Auto Calculator", cost: 300, auto: 2 },
+  { name: "Mega Processor", cost: 1000, increase: 25 }
+];
+
+function updateDisplay() {
+  document.getElementById("points").innerText = points;
+}
+
+function clickEnter() {
+  points += perClick;
+  updateDisplay();
+}
+
+function buyUpgrade(i) {
+  let up = upgrades[i];
+  if (points >= up.cost) {
+    points -= up.cost;
+
+    if (up.increase) {
+      perClick += up.increase;
+    }
+
+    if (up.auto) {
+      setInterval(() => {
+        points += up.auto;
+        updateDisplay();
+      }, 1000);
+    }
+
+    up.cost = Math.floor(up.cost * 1.5);
+    renderUpgrades();
+    updateDisplay();
+  }
+}
+
+function renderUpgrades() {
+  const container = document.getElementById("upgrades");
+  container.innerHTML = "";
+
+  upgrades.forEach((up, i) => {
+    let div = document.createElement("div");
+    div.className = "upgrade";
+    div.innerText = `${up.name} (Cost: ${up.cost})`;
+    div.onclick = () => buyUpgrade(i);
+    container.appendChild(div);
+  });
+}
+
+renderUpgrades();
+</script>
+
+</body>
+</html>
